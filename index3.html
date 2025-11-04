@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student information</title>
+     <link rel="stylesheet" href="style3.css"> 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+
+</head>
+
+<style>
+    *{
+        font-size: large;
+        font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    }
+    body{
+    background-color: rgb(127, 182, 255) ;
+    }
+    .main>div {
+        max-width: 18rem;
+    }
+
+    .main {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        gap: 25px;
+        padding: 20px;
+      
+    }
+</style>
+
+<body>
+
+
+    <div style="padding: 2rem;">
+        <div>
+            <h2 style="text-align: center;">Add your details</h2>
+            <form>
+                <div class="row mb-3">
+                    <label for="inputEmail3" class="col-sm-2 col-form-label">Profile</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" id="inputEmail3" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label for="inputEmail3" class="col-sm-2 col-form-label">Full Name</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" id="inputEmail3" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label for="inputEmail3" class="col-sm-2 col-form-label">Age</label>
+                    <div class="col-sm-10">
+                        <input type="number" class="form-control" id="inputEmail3" required>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <label for="inputEmail3" class="col-sm-2 col-form-label">Address</label>
+                    <div class="col-sm-10">
+                        <input type="text" class="form-control" id="inputEmail3" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </form>
+        </div>
+        <h1 style="text-align: center;">students informations</h1>
+        <hr>
+        <div class="main">
+        </div>
+        
+    </div>
+    <script>
+        // console.log(window)
+        // console.log(window.height)
+        // console.log(window.width)
+        // window.location.href = 'www.google.com'
+        // console.log(navigator)
+        // console.log(navigator.userAgent)
+        // console.log(navigator.language)
+        // console.log(navigator.onLine)
+        // console.log(navigator.platform)
+
+        let main = document.querySelector('.main');
+        let form = document.querySelector('form')
+
+
+        const students = [{
+            name: "shubham dalla",
+            age: "200",
+            post: "ui us designer",
+            address: "samshan ghatt",
+        }]
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const student = {
+                name: e.srcElement[1].value,
+                age: e.srcElement[2].value,
+                post: e.srcElement[0].value,
+                address: e.srcElement[3].value,
+            }
+
+            let card = document.createElement('div');
+            card.classList.add("card");
+            card.classList.add("text-bg-secondary");
+            card.classList.add("mb-3");
+
+            let header = document.createElement('div');
+            header.classList.add('card-header');
+            header.innerText = `Profile : ${student.post}`;
+
+            let body = document.createElement('div');
+            body.classList.add('card-body');
+
+            let h5 = document.createElement('h5');
+            h5.classList.add('card-title');
+            h5.innerText = `Name : ${student.name}`;
+
+            let p = document.createElement('p');
+            p.classList.add('card-text');
+            p.innerHTML = `Add : ${student.address} <br> Age : ${student.age}`;
+
+            body.appendChild(h5);
+            body.appendChild(p);
+            card.appendChild(header);
+            card.appendChild(body);
+            main.appendChild(card);
+
+            form.reset();
+            alert('ID Card is added succesfully!!');
+        });
+
+
+        function generate() {
+            students.forEach((student) => {
+                let card = document.createElement('div');
+                card.classList.add("card");
+                card.classList.add("text-bg-secondary");
+                card.classList.add("mb-3");
+
+                let header = document.createElement('div');
+                header.classList.add('card-header');
+                header.innerText = `Profile : ${student.post}`;
+
+                let body = document.createElement('div');
+                body.classList.add('card-body');
+
+                let h5 = document.createElement('h5');
+                h5.classList.add('card-title');
+                h5.innerText = `Name : ${student.name}`;
+
+                let p = document.createElement('p');
+                p.classList.add('card-text');
+                p.innerHTML = `Add : ${student.address} <br> Age : ${student.age}`;
+
+                body.appendChild(h5);
+                body.appendChild(p);
+                card.appendChild(header);
+                card.appendChild(body);
+                main.appendChild(card);
+            })
+        }
+
+        document.addEventListener("DOMContentLoaded", generate);
+
+    </script>
+
+</body>
+
+</html>
